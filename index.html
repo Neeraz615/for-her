@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+            color: white;
+            overflow: hidden;
+        }
+
+        #container {
+            margin-top: 30vh;
+            padding: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: white;
+            color: #ff4d6d;
+            position: relative;
+        }
+
+        #noBtn {
+            position: absolute;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            animation: float 3s linear forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-300px); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div id="container">
+    <h2 id="text"></h2>
+    <div id="buttons"></div>
+</div>
+
+<script>
+    const textEl = document.getElementById("text");
+    const btnEl = document.getElementById("buttons");
+    const music = document.getElementById("music");
+
+    // Start music after first interaction (important for mobile)
+    document.body.addEventListener("click", () => {
+        music.play().catch(() => {});
+    }, { once: true });
+
+    function typeText(text, callback) {
+        textEl.innerHTML = "";
+        let i = 0;
+
+        let interval = setInterval(() => {
+            textEl.innerHTML += text[i];
+            i++;
+            if (i >= text.length) {
+                clearInterval(interval);
+                if (callback) callback();
+            }
+        }, 40);
+    }
+
+    function start() {
+        typeText("Hey... I made something for you 😊", () => {
+            btnEl.innerHTML = `<button onclick="q1()">Continue ❤️</button>`;
+        });
+    }
+
+    function q1() {
+        typeText("Do you like surprises? 😄", () => {
+            btnEl.innerHTML = `
+                <button onclick="q2()">Yes</button>
+                <button onclick="q2()">Of course</button>
+            `;
+        });
+    }
+
+    function q2() {
+        typeText("Should I tell you something? 😉", () => {
+            btnEl.innerHTML = `
+                <button onclick="q3()">Tell me</button>
+            `;
+        });
+    }
+
+    // Flirty Q1
+    function q3() {
+        typeText("Be honest... do I cross your mind sometimes? 😏", () => {
+            btnEl.innerHTML = `
+                <button onclick="q4()">Maybe 👀</button>
+                <button onclick="q4()">Yes 😌</button>
+            `;
+        });
+    }
+
+    // Flirty Q2
+    function q4() {
+        typeText("If I asked you out... would you say yes? 😉", () => {
+            btnEl.innerHTML = `
+                <button onclick="finalQ()">Depends 😏</button>
+                <button onclick="finalQ()">Try me</button>
+            `;
+        });
+    }
+
+    function finalQ() {
+        typeText("So... can I take you for coffee someday? ☕😏", () => {
+            btnEl.innerHTML = `
+                <button onclick="yes()">Yes 💖</button>
+                <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+            `;
+        });
+    }
+
+    function moveNo() {
+        const btn = document.getElementById("noBtn");
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+
+    function yes() {
+        typeText("Yay!!! You just made my day 💖😊", () => {
+            btnEl.innerHTML = "";
+            hearts();
+        });
+    }
+
+    function hearts() {
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.innerHTML = "💖";
+            heart.className = "heart";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = window.innerHeight + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }, 200);
+    }
+
+    start();
+</script>
+
+</body>
+</html>
